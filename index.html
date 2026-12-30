@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四方向文献目录 · 曹丹平教授课题组</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,"Microsoft YaHei",sans-serif;color:#102a45;background:#fff;line-height:1.55}
+main,.wrap{width:min(92vw,980px);margin:auto}
+header{background:linear-gradient(125deg,#082752,#0b438c);color:#fff;padding:28px 0 30px}
+.head-row{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}
+header small{font-size:14px;color:#c6e1fa}
+h1{font-size:clamp(24px,4.5vw,38px);line-height:1.24;margin:8px 0 10px}
+header p{font-size:15px;margin:0;color:#d7e9ff}
+.admin-btn{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 14px;border-radius:6px;cursor:pointer;font-size:14px;white-space:nowrap}
+.admin-btn:hover{background:rgba(255,255,255,.24)}
+nav{background:#f1f6fb;padding:15px 0;position:sticky;top:0;z-index:10;border-bottom:1px solid #d7e4f2}
+nav .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+select,input,button{font:inherit}
+nav select,nav input{font-size:15px;min-width:0;padding:10px 10px;border-radius:5px;border:1px solid #9ab2ca;color:#112e51;background:#fff}
+nav input{flex:1 1 220px}
+nav select{flex:1 1 290px;max-width:100%}
+output{font-variant-numeric:tabular-nums;color:#214c73;font-size:14px;min-width:80px;text-align:right;font-weight:600}
+section{margin:32px auto 46px}
+h2{font-size:clamp(19px,3.6vw,24px);color:var(--tone);margin:0;line-height:1.4;padding-bottom:10px;border-bottom:2px solid var(--tone)}
+article{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:20px 0;border-bottom:1px solid #d5e2eb;break-inside:avoid}
+article>div{min-width:0}
+article[hidden]{display:none}
+.index{font:italic bold 28px/1.1 Georgia,serif;color:var(--tone)}
+.key{font-size:14px;font-weight:600;color:var(--tone)}
+.badge-new{display:inline-block;background:#e11d48;color:#fff;font-size:11px;padding:1px 6px;border-radius:4px;margin-left:6px;vertical-align:middle}
+h3{margin:4px 0 8px;font-size:clamp(16px,2.8vw,20px);line-height:1.34;overflow-wrap:anywhere}
+a{color:#0b2f56;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#93b2ce}
+a:hover,a:focus{color:var(--tone);text-decoration-color:currentColor}
+article p{margin:2px 0;color:#3a516a;font-size:14.5px;overflow-wrap:anywhere}
+.doi{font:13.5px/1.6 ui-monospace,Consolas,monospace;color:#4a6079}
+footer{padding:18px 0 42px;font-size:13.5px;color:#54677c;border-top:1px solid #e2ecf5}
+#empty{margin:40px 0;color:#54677c}
+
+/* Admin Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(8,28,60,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:100}
+.modal-backdrop.open{display:flex}
+.modal{background:#fff;border-radius:10px;width:min(95vw,620px);max-height:92vh;overflow:auto;padding:22px 24px;box-shadow:0 18px 50px rgba(0,0,0,.25)}
+.modal h3{margin:0 0 12px;font-size:19px;color:#082752}
+.form-grid{display:grid;gap:10px}
+.row-2{display:grid;grid-template-columns:1fr auto;gap:8px}
+label{font-size:13px;font-weight:600;color:#1e3a5f;display:block;margin-bottom:4px}
+.modal input,.modal select{width:100%;padding:9px 10px;border:1px solid #b5c7da;border-radius:5px;font-size:14px}
+.btn-primary{background:#0b4ea2;color:#fff;border:none;padding:9px 14px;border-radius:5px;cursor:pointer;font-weight:600}
+.btn-primary:hover{background:#083b7c}
+.btn-green{background:#0f8b6d;color:#fff;border:none;padding:9px 14px;border-radius:5px;cursor:pointer;font-weight:600}
+.btn-green:hover{background:#0b6e56}
+.btn-ghost{background:#eef4fa;color:#1e3a5f;border:1px solid #c5d7ea;padding:9px 14px;border-radius:5px;cursor:pointer}
+.status{font-size:13px;padding:8px 10px;border-radius:5px;background:#f1f6fb;color:#1e3a5f;margin-top:6px;display:none}
+.status.show{display:block}
+details{margin-top:10px;border:1px solid #d5e2eb;border-radius:6px;padding:10px 12px;background:#f8fbff}
+summary{cursor:pointer;font-size:13.5px;font-weight:600;color:#0b4ea2}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end}
+@media(max-width:660px){article{grid-template-columns:36px 1fr;gap:8px}.index{font-size:22px}.wrap,main{width:92vw}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap head-row">
+    <div>
+      <small>中国石油大学（华东）　曹丹平教授课题组</small>
+      <h1>四方向文献目录</h1>
+      <p id="subtitle">动态维护版 · 扫码地址永久不变，新录用论文自动同步更新。点击题名访问出版页。</p>
+    </div>
+    <button class="admin-btn" id="openAdmin">+ 新增录用论文 / 维护</button>
+  </div>
+</header>
+
+<nav aria-label="文献筛选">
+  <div class="wrap">
+    <select id="dir" aria-label="选择研究方向"></select>
+    <input id="query" type="search" placeholder="搜索主题、题名、作者或 DOI" aria-label="检索文献">
+    <output id="hits" aria-live="polite"></output>
+  </div>
+</nav>
+
+<main>
+  <p id="empty" hidden>没有匹配的文献，请尝试其他关键词或选择全部方向。</p>
+  <div id="catalog"></div>
+  <footer>
+    <span id="metaFooter">动态加载自 papers.json · 二维码永久有效，网页内容随时更新。</span>
+  </footer>
+</main>
+
+<!-- 管理员新增论文弹窗 -->
+<div class="modal-backdrop" id="adminModal">
+  <div class="modal">
+    <h3>新增录用论文（支持 DOI 自动抓取与一键同步）</h3>
+    <div class="form-grid">
+      <div>
+        <label>1. 选择所属研究方向</label>
+        <select id="fCat">
+          <option value="1">01 岩石物理与数字岩心</option>
+          <option value="2">02 储层预测与时移地震监测</option>
+          <option value="3">03 分布式光纤声波传感与井中地震</option>
+          <option value="4">04 多源地球物理联合反演</option>
+        </select>
+      </div>
+      <div>
+        <label>2. 输入论文 DOI（自动从 Crossref 抓取题名/作者/期刊/卷期）</label>
+        <div class="row-2">
+          <input id="fDoi" placeholder="例如：10.1109/TGRS.2026.3693083">
+          <button type="button" class="btn-primary" id="btnFetchDoi">🔍 自动抓取</button>
+        </div>
+      </div>
+      <div>
+        <label>主题短语（4–10字中文标签，便于展板读者快速浏览）</label>
+        <input id="fKey" placeholder="例如：扩散模型三维重构">
+      </div>
+      <div>
+        <label>论文题名</label>
+        <input id="fTitle" placeholder="自动抓取或手动填写">
+      </div>
+      <div>
+        <label>作者</label>
+        <input id="fAuthors" placeholder="自动抓取或手动填写">
+      </div>
+      <div>
+        <label>期刊与卷期年份</label>
+        <input id="fVenue" placeholder="例如：Geophysics, 2026, 91(2), 1–12">
+      </div>
+      <div>
+        <label>跳转链接（默认 https://doi.org/DOI）</label>
+        <input id="fUrl" placeholder="https://doi.org/...">
+      </div>
+
+      <details>
+        <summary>⚙️ 一键同步到 GitHub Pages 设置（仅保存在本机浏览器，访客不可见）</summary>
+        <div class="form-grid" style="margin-top:8px">
+          <div><label>GitHub 仓库（格式：用户名/仓库名）</label><input id="ghRepo" value="shuaiHOU666/cao-lab-papers" placeholder="例如：shuaiHOU666/cao-lab-papers"></div>
+          <div><label>分支名</label><input id="ghBranch" value="main"></div>
+          <div><label>GitHub Personal Access Token (含 repo 写权限)</label><input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx"></div>
+        </div>
+      </details>
+
+      <div class="status" id="adminStatus"></div>
+
+      <div class="actions">
+        <button type="button" class="btn-ghost" id="closeAdmin">关闭</button>
+        <button type="button" class="btn-ghost" id="btnDownloadJson">💾 仅下载更新后的 papers.json</button>
+        <button type="button" class="btn-green" id="btnSyncGh">🚀 一键同步发布到网站</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="fallback-data" type="application/json">{"updated": "2026-12-30", "title": "四方向文献目录 · 曹丹平教授课题组", "categories": [{"id": "1", "tone": "#0955a2", "name": "01　岩石物理与数字岩心"}, {"id": "2", "tone": "#006957", "name": "02　储层预测与时移地震监测"}, {"id": "3", "tone": "#9B4000", "name": "03　分布式光纤声波传感与井中地震"}, {"id": "4", "tone": "#62388d", "name": "04　多源地球物理联合反演"}], "papers": [{"n": 1, "category": "1", "key": "基质模量与流体因子", "title": "A new fluid factor based on rock matrix modulus separation and its application", "en_title": "", "url": "https://doi.org/10.1093/jge/gxaf119", "authors": "Y. Xie, D. Cao, S. Liu, C. Jin", "venue": "Journal of Geophysics and Engineering, 2026, 23(1), 48–58", "doi": "10.1093/jge/gxaf119"}, {"n": 2, "category": "1", "key": "流体斑块与纵波速度", "title": "Effect of fluid patch clustering on the P-wave velocity-saturation relation: A critical saturation model", "en_title": "", "url": "https://doi.org/10.1190/geo2023-0768.1", "authors": "Q. Liu, T. M. Müller, R. Rezaee, Y. Liu, D. Cao", "venue": "Geophysics, 2024, 89(6), MR325–MR334", "doi": "10.1190/geo2023-0768.1"}, {"n": 3, "category": "1", "key": "致密砂岩弹性参数", "title": "基于Biot相洽理论的致密砂岩弹性参数计算方法", "en_title": "", "url": "https://www.geophysics.cn/article/doi/10.3969/j.issn.1000-1441.2013.05.001", "authors": "印兴耀，刘欣欣，曹丹平", "venue": "《石油物探》，2013，52(5)，445–451", "doi": "10.3969/j.issn.1000-1441.2013.05.001"}, {"n": 4, "category": "1", "key": "扩散模型重建岩心", "title": "3D digital core reconstruction from limited core-scanned images: An improved diffusion model with multi-modal information fusion", "en_title": "", "url": "https://doi.org/10.1016/j.geoen.2025.214309", "authors": "S. Hou, Z. Hou, D. Cao", "venue": "Geoenergy Science and Engineering, 2026, 258, 214309", "doi": "10.1016/j.geoen.2025.214309"}, {"n": 5, "category": "1", "key": "抗伪影岩心分割", "title": "Synergizing Radon transform and DINOv2 for artifact-resilient digital rock segmentation", "en_title": "", "url": "https://doi.org/10.1016/j.acags.2025.100315", "authors": "S. Hou, D. Cao, Z. Hou, Y. Zhu, Z. Wang", "venue": "Applied Computing and Geosciences, 2026, 29, 100315", "doi": "10.1016/j.acags.2025.100315"}, {"n": 6, "category": "1", "key": "少样本岩心分割", "title": "Generalizable digital rock image segmentation under limited data with the segment anything model", "en_title": "", "url": "https://doi.org/10.1016/j.ige.2025.12.001", "authors": "Z. Wang, Z. Hou, S. Hou, D. Cao", "venue": "Intelligent Geoengineering, 2026, 3(1), 1–10", "doi": "10.1016/j.ige.2025.12.001"}, {"n": 7, "category": "1", "key": "岩心力学性质预测", "title": "Deep-learning-based digital rock physics analysis: from image segmentation and edge detection by few-shot learning to mechanical properties prediction", "en_title": "", "url": "https://doi.org/10.1016/j.geoen.2025.214133", "authors": "Z. Wang, Z. Hou, D. Cao", "venue": "Geoenergy Science and Engineering, 2026, 256, 214133", "doi": "10.1016/j.geoen.2025.214133"}, {"n": 8, "category": "1", "key": "CO₂毛细封存", "title": "基于视觉大模型的数字岩心精细表征及其对CO₂毛细封存机制的定量评价", "en_title": "Fine characterization of digital rocks based on vision foundation models and quantitative evaluation of the CO₂ capillary trapping mechanisms", "url": "https://doi.org/10.3724/j.issn.1007-2802.20260127", "authors": "王子强，曹丹平，侯治宇，侯帅，王圣钧", "venue": "《矿物岩石地球化学通报》，2026，45(3)，1094–1109", "doi": "10.3724/j.issn.1007-2802.20260127"}, {"n": 9, "category": "1", "key": "边缘引导分割", "title": "Edge-guided segmentation of digital rock images: Integrating a pretrained edge aware path with the main segmentation path", "en_title": "", "url": "https://doi.org/10.1016/j.cageo.2025.105884", "authors": "Z. Wang, Z. Hou, D. Cao", "venue": "Computers & Geosciences, 2025, 197, 105884", "doi": "10.1016/j.cageo.2025.105884"}, {"n": 10, "category": "1", "key": "孔隙度约束重建", "title": "Constructing three-dimension digital rock with porosity information constraint: A double-network-cycled style-based deep-learning approach", "en_title": "", "url": "https://doi.org/10.1016/j.cageo.2024.105741", "authors": "D. Cao, S. Hou, Z. Hou", "venue": "Computers & Geosciences, 2024, 193, 105741", "doi": "10.1016/j.cageo.2024.105741"}, {"n": 11, "category": "1", "key": "先验引导岩心重建", "title": "Reconstruction of three-dimension digital rock guided by prior information with a combination of InfoGAN and style-based GAN", "en_title": "", "url": "https://doi.org/10.1016/j.petrol.2021.109590", "authors": "D. Cao, Z. Hou, Q. Liu, F. Fu", "venue": "Journal of Petroleum Science and Engineering, 2022, 208, Part C, 109590", "doi": "10.1016/j.petrol.2021.109590"}, {"n": 12, "category": "1", "key": "岩心超分辨率", "title": "Enhancing digital rock image resolution with a GAN constrained by prior and perceptual information", "en_title": "", "url": "https://doi.org/10.1016/j.cageo.2021.104939", "authors": "Z. Hou, D. Cao, S. Ji, R. Cui, Q. Liu", "venue": "Computers & Geosciences, 2021, 157, 104939", "doi": "10.1016/j.cageo.2021.104939"}, {"n": 13, "category": "2", "key": "纵横波阻抗估计", "title": "Direct Estimation of P- and S-Wave Impedance Parameters Based on Prestack Reflection Coefficients", "en_title": "", "url": "https://doi.org/10.1109/TGRS.2026.3693083", "authors": "Zhen Peng, Danping Cao", "venue": "IEEE TGRS, 2026, 64, 4502914", "doi": "10.1109/TGRS.2026.3693083"}, {"n": 14, "category": "2", "key": "小样本岩性识别", "title": "Lithology identification with limited data based on deep learning serial ensemble optimization", "en_title": "", "url": "https://doi.org/10.1016/j.engappai.2026.114654", "authors": "Yubin Ma, Jiahao Zhao, Zhiyu Hou, Danping Cao", "venue": "Engineering Applications of Artificial Intelligence, 2026, 176, Part 1, 114654", "doi": "10.1016/j.engappai.2026.114654"}, {"n": 15, "category": "2", "key": "黏弹性波场正演", "title": "A Hybrid Subdomain Chebyshev Spectral Method and Finite Difference Method for Viscoelastic Wave Modeling With Free Surface Using Improved Generalized Stiffness Reduction Method", "en_title": "", "url": "https://doi.org/10.1109/TGRS.2025.3650522", "authors": "Chao Jin, Danping Cao, Mohamed Kamel Riahi, Moosoo Won", "venue": "IEEE TGRS, 2026, 64", "doi": "10.1109/TGRS.2025.3650522"}, {"n": 16, "category": "2", "key": "地震分辨率提升", "title": "Seismic resolution enhancement using a transformer by fusing local and global attention", "en_title": "", "url": "https://doi.org/10.1190/GEO-2025-1268", "authors": "Kun Li, Wei Ge, Xingyao Yin, Danping Cao", "venue": "Geophysics, 92(1), F39–F56（2026 年在线发表，2027 年卷期）", "doi": "10.1190/GEO-2025-1268"}, {"n": 17, "category": "2", "key": "海水波速与时移反演", "title": "Time-lapse 4D full-waveform inversion for ocean-bottom cable seismic data with seawater velocity changes", "en_title": "", "url": "https://doi.org/10.1190/geo2024-0087.1", "authors": "Xin Fu, He Liu, Kristopher A. Innanen, Danping Cao", "venue": "Geophysics, 2025, 90(2), R43–R56", "doi": "10.1190/geo2024-0087.1"}, {"n": 18, "category": "2", "key": "多震源时移反演", "title": "Multisource Time-Lapse Elastic Full-Waveform Inversion Using a Target-Oriented Common-Model Strategy", "en_title": "", "url": "https://doi.org/10.1109/TGRS.2025.3588813", "authors": "He Liu, Xin Fu, Daniel Trad, Kristopher Innanen, Danping Cao", "venue": "IEEE TGRS, 2025, 63", "doi": "10.1109/TGRS.2025.3588813"}, {"n": 19, "category": "2", "key": "低频阻抗模型", "title": "Low-Frequency Model Prediction of Acoustic Impedance Based on Spatiotemporal Gated Recurrent Unit Fusion Network", "en_title": "", "url": "https://doi.org/10.1109/TGRS.2025.3559615", "authors": "Ruiqi Dai, Danping Cao, Qiang Liu", "venue": "IEEE TGRS, 2025, 63", "doi": "10.1109/TGRS.2025.3559615"}, {"n": 20, "category": "2", "key": "物理约束阻抗反演", "title": "Seismic poststack impedance inversion using geophysics-informed deep-learning neural network", "en_title": "", "url": "https://doi.org/10.1190/INT-2024-0041.1", "authors": "Bo Zhang, Yitao Pu, Ruiqi Dai, Danping Cao", "venue": "Interpretation, 2025, 13(2), T219–T232", "doi": "10.1190/INT-2024-0041.1"}, {"n": 21, "category": "2", "key": "阻抗与子波反演", "title": "Alternate Iterative Inversion of Acoustic Impedance and Wavelet Based on Sparse Constraints", "en_title": "", "url": "https://doi.org/10.1109/TGRS.2025.3530566", "authors": "Lian Zhao, Danping Cao, Yuqiang Zhang, Zhidi An, Kai Lin, Xiaotao Wen", "venue": "IEEE TGRS, 2025, 63", "doi": "10.1109/TGRS.2025.3530566"}, {"n": 22, "category": "2", "key": "叠前角道集去噪", "title": "Deep-learning-based denoising of prestack seismic angle gathers with application to time-lapse data", "en_title": "", "url": "https://doi.org/10.1190/geo2024-0472.1", "authors": "Xin Fu, Danping Cao, Feng Zhang", "venue": "Geophysics, 2026, 91(1), WA11–WA21", "doi": "10.1190/geo2024-0472.1"}, {"n": 23, "category": "2", "key": "VTI介质波场正演", "title": "Decoupled wave equation and forward modeling of qP wave in VTI media with the new acoustic approximation", "en_title": "", "url": "https://doi.org/10.1190/geo2022-0292.1", "authors": "Kai Liang, Danping Cao, Shangrao Sun, Xingyao Yin", "venue": "Geophysics, 2023, 88(1), WA335–WA344", "doi": "10.1190/geo2022-0292.1"}, {"n": 24, "category": "2", "key": "地球物理约束反演", "title": "Seismic impedance inversion based on deep learning with geophysical constraints", "en_title": "", "url": "https://doi.org/10.1016/j.geoen.2023.211671", "authors": "Yuqi Su, Danping Cao, Shiyou Liu, Zhiyu Hou, Jihao Feng", "venue": "Geoenergy Science and Engineering, 2023, 225, 211671", "doi": "10.1016/j.geoen.2023.211671"}, {"n": 25, "category": "2", "key": "叠前多参数反演", "title": "Multi-parameter pre-stack seismic inversion based on deep learning with sparse reflection coefficient constraints", "en_title": "", "url": "https://doi.org/10.1016/j.petrol.2021.109836", "authors": "Danping Cao, Yuqi Su, Rongang Cui", "venue": "Journal of Petroleum Science and Engineering, 2022, 209, 109836", "doi": "10.1016/j.petrol.2021.109836"}, {"n": 26, "category": "2", "key": "叠前流体识别综述", "title": "基于叠前地震反演的流体识别方法研究进展", "en_title": "", "url": "https://doi.org/10.13810/j.cnki.issn.1000-7210.2014.01.002", "authors": "印兴耀、曹丹平、王保丽、宗兆云", "venue": "《石油地球物理勘探》，2014，49(1)，22–34、46", "doi": "10.13810/j.cnki.issn.1000-7210.2014.01.002"}, {"n": 27, "category": "3", "key": "螺旋光纤正演", "title": "螺旋缠绕光纤 DAS 应变率正演模拟方法", "en_title": "", "url": "https://jglobal.jst.go.jp/en/detail?JGLOBAL_ID=202602254629755868", "authors": "孙上饶、曹丹平", "venue": "《地球物理学报》，2026，69(3)，1110–1124", "doi": "J-GLOBAL 202602254629755868"}, {"n": 28, "category": "3", "key": "初至与反射走时", "title": "A discontinuous Galerkin method on triangular meshes for first-arrival traveltime and its extension to reflected PP/PS waves", "en_title": "", "url": "https://doi.org/10.1093/gji/ggag297", "authors": "X. Chen, W. Liao, X. Cai, D. Cao", "venue": "Geophysical Journal International, 2026, 246(3), ggag297", "doi": "10.1093/gji/ggag297"}, {"n": 29, "category": "3", "key": "填埋场结构评估", "title": "Subsurface structure assessment for landfill using distributed acoustic sensing: A case study in Qingdao, China", "en_title": "", "url": "https://doi.org/10.1016/j.jappgeo.2025.105855", "authors": "S. Sun, Y. Su, D. Cao, H. Chen, K. Xu, J. Tian, H. Yan", "venue": "Journal of Applied Geophysics, 2025, 241, 105855", "doi": "10.1016/j.jappgeo.2025.105855"}, {"n": 30, "category": "3", "key": "环境噪声成像", "title": "Ambient noise imaging for municipal solid waste landfill structure detection based on the common-midpoint two-station analysis with distributed acoustic sensing", "en_title": "", "url": "https://doi.org/10.1093/gji/ggae225", "authors": "H. Chen, S. Sun, F. Li, D. Cao, et al", "venue": "Geophysical Journal International, 2024, 238(3), 1404–1416", "doi": "10.1093/gji/ggae225"}, {"n": 31, "category": "3", "key": "井中走时层析", "title": "DG-based joint transmission-reflection traveltime tomography and its application of borehole seismic data", "en_title": "", "url": "https://doi.org/10.1093/jge/gxae044", "authors": "X. Chen, Z. Zhu, D. Cao", "venue": "Journal of Geophysics and Engineering, 2024, 21(3), 868–883", "doi": "10.1093/jge/gxae044"}, {"n": 32, "category": "3", "key": "井中上下行波分离", "title": "Upgoing and downgoing wavefield separation in VSP data using CGAN based on asymmetric convolution blocks", "en_title": "", "url": "https://doi.org/10.1093/jge/gxae089", "authors": "D. Cao, X. Chen, Y. Jia, C. Jin, X. Fu", "venue": "Journal of Geophysics and Engineering, 2024, 21(5), 1511–1525", "doi": "10.1093/jge/gxae089"}, {"n": 33, "category": "3", "key": "螺旋光纤采集机理", "title": "基于螺旋缠绕光纤的分布式声波传感三分量信号采集机理研究", "en_title": "", "url": "https://www.geophysics.cn/cn/article/doi/10.3969/j.issn.1000-1441.2022.01.006", "authors": "曹丹平、律军军、孙上饶、马国旗、尹教建", "venue": "《石油物探》，2022，61(1)，60–69", "doi": "10.3969/j.issn.1000-1441.2022.01.006"}, {"n": 34, "category": "3", "key": "井中光纤信号模拟", "title": "分布式声传感井中地震信号检测数值模拟方法", "en_title": "", "url": "https://doi.org/10.13810/j.cnki.issn.1000-7210.2020.02.010", "authors": "马国旗、曹丹平、尹教建、朱兆林", "venue": "《石油地球物理勘探》，2020，55(2)，311–320", "doi": "10.13810/j.cnki.issn.1000-7210.2020.02.010"}, {"n": 35, "category": "4", "key": "重磁稀疏联合反演", "title": "Sparse Joint Inversion of Gravity and Magnetic Data Using Group L₀-Norm Model Constraint", "en_title": "", "url": "https://doi.org/10.1109/TGRS.2026.3692989", "authors": "Dan Zhu、Danping Cao", "venue": "2026 · IEEE Transactions on Geoscience and Remote Sensing，64，5910312", "doi": "10.1109/TGRS.2026.3692989"}, {"n": 36, "category": "4", "key": "重磁低秩联合反演", "title": "Joint Inversion of Gravity and Magnetic Data Based on Low-Rank Constraint", "en_title": "", "url": "https://doi.org/10.1109/LGRS.2026.3689758", "authors": "Zhiguo Wu、Dan Zhu、Danping Cao 等", "venue": "2026 · IEEE Geoscience and Remote Sensing Letters，23，7503705", "doi": "10.1109/LGRS.2026.3689758"}, {"n": 37, "category": "4", "key": "井地电阻率反演", "title": "井−地直流电阻率数据联合反演", "en_title": "", "url": "https://doi.org/10.12363/issn.1001-1986.25.05.0399", "authors": "徐凯军、靳贺然、曹丹平、牟斌、胡祖志", "venue": "2026 · 《煤田地质与勘探》54（4），227–237", "doi": "10.12363/issn.1001-1986.25.05.0399"}, {"n": 38, "category": "4", "key": "三维大地电磁反演", "title": "Three-Dimensional Magnetotelluric Inversion Based on Adaptive Moment Estimation and L1 Norm", "en_title": "", "url": "https://doi.org/10.63929/22020586.2026.1.061", "authors": "Xinpeng Ma、Danping Cao、Jingru Li、Kaijun Xu", "venue": "ASEG Extended Abstracts，2026（1），1–4（会议扩展摘要）", "doi": "10.63929/22020586.2026.1.061"}, {"n": 39, "category": "4", "key": "磁异常模量反演", "title": "Sparse inversion of magnetic anomaly magnitude based on non-convex optimization", "en_title": "", "url": "https://doi.org/10.1190/image2025-4315655.1", "authors": "Dan Zhu、Danping Cao、Kaijun Xu", "venue": "IMAGE 2025，1325–1329（2025 年会议，2026 年论文集上线）", "doi": "10.1190/image2025-4315655.1"}, {"n": 40, "category": "4", "key": "多尺度测井建模", "title": "Multi-scale information fusion of well-logging data-based deep learning 3D modeling method", "en_title": "", "url": "https://doi.org/10.1093/jge/gxaf102", "authors": "Zhen Peng、Danping Cao、Huiqun Xu、Dan Zhu、Peng Wang", "venue": "2025 · Journal of Geophysics and Engineering，22（6），1671–1686", "doi": "10.1093/jge/gxaf102"}, {"n": 41, "category": "4", "key": "井地地震联合反演", "title": "Joint inversion of seismic, vertical seismic profiling, and crosswell data — A case study from China", "en_title": "", "url": "https://doi.org/10.1190/INT-2015-0187.1", "authors": "Hemin Yuan、De-hua Han、Hui Li、Danping Cao", "venue": "2017 · Interpretation，5（1），T107–T119", "doi": "10.1190/INT-2015-0187.1"}, {"n": 42, "category": "4", "key": "多尺度地震反演", "title": "多尺度地震资料联合反演方法研究", "en_title": "", "url": "https://doi.org/10.3969/j.issn.0001-5733.2009.04.023", "authors": "曹丹平、印兴耀、张繁昌、孔庆丰", "venue": "2009 · 《地球物理学报》52（4），1059–1067", "doi": "10.3969/j.issn.0001-5733.2009.04.023"}]}</script>
+<script>
+let DB = JSON.parse(document.getElementById('fallback-data').textContent);
+const byId = id => document.getElementById(id);
+
+async function loadData() {
+  try {
+    const res = await fetch('./papers.json?t=' + Date.now(), {cache: 'no-store'});
+    if (res.ok) DB = await res.json();
+  } catch (e) {
+    // Local file:// fallback uses embedded JSON seamlessly
+  }
+  renderAll();
+}
+
+function renderAll() {
+  const sel = byId('dir');
+  const prevVal = sel.value;
+  const counts = {};
+  for (const p of DB.papers) counts[p.category] = (counts[p.category] || 0) + 1;
+  sel.innerHTML = `<option value="">全部方向（${DB.papers.length}）</option>` +
+    DB.categories.map(c => `<option value="${c.id}">${c.name}（${counts[c.id] || 0}）</option>`).join('');
+  sel.value = prevVal;
+
+  const root = byId('catalog');
+  root.innerHTML = DB.categories.map(cat => {
+    const list = DB.papers.filter(p => p.category === cat.id);
+    const items = list.map(p => {
+      const idxStr = String(p.n).padStart(2, '0');
+      const enLine = p.en_title ? `<p lang="en">${esc(p.en_title)}</p>` : '';
+      const newBadge = p.isNew ? '<span class="badge-new">NEW</span>' : '';
+      return `<article id="ref${p.n}" data-n="${p.n}">
+        <div class="index">${idxStr}</div>
+        <div>
+          <div class="key">${esc(p.key || '研究论文')}${newBadge}</div>
+          <h3><a href="${esc(p.url || ('https://doi.org/' + p.doi))}" target="_blank" rel="noopener noreferrer">${esc(p.title)}</a></h3>
+          ${enLine}
+          <p>${esc(p.authors)}</p>
+          <p>${esc(p.venue)}</p>
+          <p class="doi">${esc(p.doi)}</p>
+        </div>
+      </article>`;
+    }).join('');
+    return `<section data-category="${cat.id}" id="c${cat.id}" style="--tone:${cat.tone}"><h2>${esc(cat.name)}</h2>${items}</section>`;
+  }).join('');
+
+  byId('metaFooter').textContent = `当前收录 ${DB.papers.length} 篇文献 · 最近更新：${DB.updated || ''} · 扫码入口永久不变，新录用文章自动同步。`;
+  filter();
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function filter() {
+  const terms = byId('query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const dval = byId('dir').value;
+  let total = 0;
+  for (const sec of document.querySelectorAll('#catalog section')) {
+    let m = 0;
+    const h2 = sec.querySelector('h2').textContent;
+    for (const a of sec.querySelectorAll('article')) {
+      const ok = (!dval || sec.dataset.category === dval) &&
+        terms.every(t => (a.textContent + ' ' + h2).toLowerCase().includes(t));
+      a.hidden = !ok;
+      if (ok) m++;
+    }
+    sec.hidden = !m;
+    total += m;
+  }
+  byId('empty').hidden = !!total;
+  byId('hits').textContent = `${total} / ${DB.papers.length} 条`;
+}
+
+byId('query').addEventListener('input', filter);
+byId('dir').addEventListener('change', filter);
+
+// Admin modal controls
+const modal = byId('adminModal');
+const showStatus = (msg, ok = true) => {
+  const st = byId('adminStatus');
+  st.textContent = msg;
+  st.style.background = ok ? '#e8f7f0' : '#fef2f2';
+  st.style.color = ok ? '#065f46' : '#991b1b';
+  st.classList.add('show');
+};
+
+byId('openAdmin').onclick = () => {
+  byId('ghRepo').value = localStorage.getItem('cao_gh_repo') || 'shuaiHOU666/cao-lab-papers';
+  byId('ghBranch').value = localStorage.getItem('cao_gh_branch') || 'main';
+  byId('ghToken').value = localStorage.getItem('cao_gh_token') || '';
+  modal.classList.add('open');
+};
+byId('closeAdmin').onclick = () => modal.classList.remove('open');
+
+// Fetch metadata from Crossref API by DOI
+byId('btnFetchDoi').onclick = async () => {
+  const rawDoi = byId('fDoi').value.trim().replace(/^https?:\/\/(?:dx\.)?doi\.org\//i, '');
+  if (!rawDoi) return showStatus('请先输入 DOI', false);
+  showStatus('正在从 Crossref 抓取文献元数据...');
+  try {
+    const r = await fetch('https://api.crossref.org/works/' + encodeURIComponent(rawDoi));
+    if (!r.ok) throw new Error('Crossref 未检索到该 DOI（HTTP ' + r.status + '）');
+    const j = (await r.json()).message;
+    const title = (j.title && j.title[0]) || '';
+    const authors = (j.author || []).map(a => [a.given, a.family].filter(Boolean).join(' ')).join(', ');
+    const journal = (j['container-title'] && j['container-title'][0]) || '';
+    const yr = (j.published && j.published['date-parts'] && j.published['date-parts'][0][0]) ||
+               (j.created && j.created['date-parts'] && j.created['date-parts'][0][0]) || '';
+    const vol = j.volume ? `, ${j.volume}` : '';
+    const iss = j.issue ? `(${j.issue})` : '';
+    const pg = j.page ? `, ${j.page}` : '';
+    byId('fDoi').value = rawDoi;
+    byId('fTitle').value = title;
+    byId('fAuthors').value = authors;
+    byId('fVenue').value = `${journal}, ${yr}${vol}${iss}${pg}`;
+    byId('fUrl').value = 'https://doi.org/' + rawDoi;
+    showStatus('✅ 抓取成功！请核对并补充简短中文主题短语，然后点击同步发布。');
+  } catch (err) {
+    showStatus('⚠️ ' + err.message + '，可手动填写后发布。', false);
+  }
+};
+
+function buildNewEntry() {
+  const title = byId('fTitle').value.trim();
+  const doi = byId('fDoi').value.trim();
+  if (!title) { showStatus('请填写论文题名', false); return null; }
+  const maxN = DB.papers.reduce((m, p) => Math.max(m, p.n || 0), 0);
+  return {
+    n: maxN + 1,
+    category: byId('fCat').value,
+    key: byId('fKey').value.trim() || '最新录用',
+    title,
+    en_title: '',
+    url: byId('fUrl').value.trim() || (doi ? 'https://doi.org/' + doi : '#'),
+    authors: byId('fAuthors').value.trim(),
+    venue: byId('fVenue').value.trim(),
+    doi: doi || 'Early Access',
+    isNew: true
+  };
+}
+
+byId('btnDownloadJson').onclick = () => {
+  const entry = buildNewEntry();
+  if (!entry) return;
+  DB.papers.unshift(entry);
+  DB.updated = new Date().toISOString().slice(0, 10);
+  renderAll();
+  const blob = new Blob([JSON.stringify(DB, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'papers.json';
+  a.click();
+  showStatus('✅ 已加入目录并下载最新 papers.json，覆盖上传到网站目录即可生效！');
+};
+
+byId('btnSyncGh').onclick = async () => {
+  const entry = buildNewEntry();
+  if (!entry) return;
+  const repo = byId('ghRepo').value.trim();
+  const branch = byId('ghBranch').value.trim() || 'main';
+  const token = byId('ghToken').value.trim();
+  if (!repo || !token) return showStatus('请先展开上方「GitHub Pages 设置」填入仓库名与 Token', false);
+  localStorage.setItem('cao_gh_repo', repo);
+  localStorage.setItem('cao_gh_branch', branch);
+  localStorage.setItem('cao_gh_token', token);
+
+  showStatus('正在同步更新 GitHub 仓库中的 papers.json...');
+  try {
+    const api = `https://api.github.com/repos/${repo}/contents/papers.json`;
+    const headers = { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' };
+    let sha = undefined;
+    const getR = await fetch(api + '?ref=' + encodeURIComponent(branch), { headers });
+    if (getR.ok) {
+      const cur = await getR.json();
+      sha = cur.sha;
+    }
+    DB.papers.unshift(entry);
+    DB.updated = new Date().toISOString().slice(0, 10);
+    const jsonStr = JSON.stringify(DB, null, 2);
+    const contentB64 = btoa(unescape(encodeURIComponent(jsonStr)));
+    const putR = await fetch(api, {
+      method: 'PUT',
+      headers: { ...headers, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        message: `Add paper: ${entry.doi || entry.title.slice(0, 40)}`,
+        content: contentB64,
+        branch,
+        sha
+      })
+    });
+    if (!putR.ok) throw new Error('GitHub API 返回 HTTP ' + putR.status);
+    renderAll();
+    showStatus('🎉 同步成功！GitHub Pages 约 30 秒后自动刷新，展板二维码无需任何改动！');
+  } catch (err) {
+    showStatus('❌ 同步失败：' + err.message, false);
+  }
+};
+
+loadData();
+</script>
+</body>
+</html>
